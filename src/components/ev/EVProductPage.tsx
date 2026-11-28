@@ -13,6 +13,7 @@ import {
   Cable,
   ChevronRight,
   Download,
+  Factory,
   Gauge,
   Monitor,
   PlugZap,
@@ -43,6 +44,8 @@ const HIGHLIGHT_ICONS: Record<string, LucideIcon> = {
   Current: Gauge,
   Protection: ShieldCheck,
   Display: Monitor,
+  "Made in": Factory,
+  Metering: Gauge,
   Connector: Cable,
   Application: Building2,
   "Best for": Building2,
@@ -164,6 +167,22 @@ export const EVProductPage = ({ page }: { page: ProductPage }) => {
                     →
                   </span>
                 </button>
+
+                {page.externalLink && (
+                  <a
+                    href={page.externalLink.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-[54px] items-center justify-center rounded-full border border-white/35 px-7 text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10"
+                  >
+                    {page.externalLink.label}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      strokeWidth={2}
+                      className="ml-2 h-[16px] w-[16px]"
+                    />
+                  </a>
+                )}
 
                 {page.documents.length > 0 && (
                   <button
@@ -678,7 +697,7 @@ function SupportedVehicles({
         <p className="mt-4 max-w-[560px] text-[15px] leading-[1.65] text-ink-soft">
           Every vehicle below works with the {chargerName}.{" "}
           {showActual
-            ? `A car only draws what its onboard charger accepts — ${full} of these take the full ${chargerKw} kW.`
+            ? "The last column shows the rate each car charges at."
             : `All of them take the full ${chargerKw} kW.`}
         </p>
       </Reveal>

@@ -74,13 +74,13 @@ export const EV_PRODUCTS: EVProduct[] = [
 
   {
     id: "22kw-ac",
-    title: "22kW AC EV Charger",
+    title: "Smappee EV Wall 22kW",
     category: "AC Chargers",
     image: "/images/products/22kw-jensonn-ac4.png",
     description:
-      "Higher-output AC charging for homes, offices and destination charging.",
+      "22kW AC charging with certified metering and smart load management.",
     summary:
-      "The fastest AC option — though most cars can't draw the full 22kW.",
+      "100% European made — developed and manufactured in Belgium.",
     bestFor:
       "Offices, showrooms and hotels with three-phase power.",
     // priceFrom: "From PKR 000,000",

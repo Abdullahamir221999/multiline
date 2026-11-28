@@ -3,8 +3,8 @@ import type { CatalogProduct } from "@/lib/products";
 /* =========================================================
     PRODUCT PAGE CONTENT
 
-    Specs below are taken from the Jensonn datasheets
-    (7kW / 11kW / 22kW, V1.0). Where a figure appears on a
+    7kW / 11kW specs are from the Jensonn datasheets (V1.0);
+    the 22kW page is the Smappee EV Wall. Where a figure appears on a
     page it should match the PDF a visitor can download two
     sections later.
 
@@ -61,6 +61,9 @@ export type ProductPage = {
   specs: SpecRow[];
 
   documents: ProductDocument[];
+
+  /** Optional link out to the manufacturer's own site. */
+  externalLink?: { label: string; href: string };
 };
 
 /* ---------------------------------------------------------
@@ -81,7 +84,7 @@ const JENSONN_PROTECTION: Capability[] = [
   },
   {
     title: "IP65 enclosure",
-    body: "Sealed against dust and water jets — a grade above the IP54 most imported wallboxes carry, which matters on an outdoor wall.",
+    body: "Sealed against dust and water jets, so it holds up on an outdoor wall.",
   },
   {
     title: "Thermal cut-off",
@@ -238,62 +241,108 @@ export const PRODUCT_PAGES: ProductPage[] = [
       22 kW
   ===================================================== */
   {
+    /* Slug kept so existing links, the nav and the finder
+       still resolve. This page is now Smappee only. */
     slug: "22kw-smart-charger",
     productSlugs: ["22kw-smart-charger"],
     category: "AC",
 
-    eyebrow: "AC Charger",
-    title: "22kW Smart Charger",
-    lede: "The fastest AC charging available, for sites where vehicles turn over through the day rather than sitting overnight.",
+    eyebrow: "AC Charger · Made in Belgium",
+    title: "Smappee EV Wall 22kW",
+    lede: "100% European made — developed and manufactured in Belgium. 22kW AC charging with certified metering and smart load management.",
 
-    introHeading: "For places where cars don't stay long.",
+    introHeading: "European engineering, installed by Multiline.",
     introBody:
-      "At 22kW on a three-phase 400V supply drawing 32A per phase, this is the highest-output AC charger in the range. Worth saying plainly: most passenger EVs cap their onboard AC charging well below this, so the extra capacity pays off at shared sites — offices, showrooms, hotels — where one unit serves several vehicles across a day rather than one car overnight.",
+      "The Smappee EV Wall is developed and manufactured in Belgium. On a three-phase 400V supply at 32A it delivers 22kW, with MID-certified energy metering, dynamic load management and OCPP 1.6J — suited to homes, offices and sites that bill for charging. Multiline supplies, installs and supports it nationwide.",
 
+    externalLink: {
+      label: "Visit Smappee's website",
+      href: "https://www.smappee.com/eu/products/ev-wall",
+    },
+
+    /* TODO: Smappee-specific feature photos. One image for now
+       so nothing renders broken. */
     features: [
       {
-        title: "Built for shared use",
-        body: "One unit serving several vehicles through a working day, with RFID cards controlling who can start a session.",
-        image: "/images/products/features/22kw-shared.jpg",
+        title: "Made in Belgium",
+        body: "Developed and manufactured in Belgium by Smappee, built to European standards.",
+        image: "/images/products/22kw-smapee-ac.png",
       },
       {
-        title: "Readable at a glance",
-        body: "A 4.3-inch display and a status light visible across a car park, so staff and visitors can see what's happening without asking.",
-        image: "/images/products/features/22kw-display.jpg",
+        title: "Smart load management",
+        body: "Supports dynamic load management, sharing the available supply between the car and the rest of the building.",
+        image: "/images/products/22kw-smapee-ac.png",
       },
       {
-        title: "Offices, hotels, showrooms",
-        body: "Destination charging that gives visitors a useful top-up in the time they're already on site — wall-mounted or on a pedestal.",
-        image: "/images/products/features/22kw-destination.jpg",
+        title: "Certified metering",
+        body: "A MID-certified energy meter records every session accurately — useful where charging is billed or shared.",
+        image: "/images/products/22kw-smapee-ac.png",
       },
     ],
 
     highlights: [
       { label: "Output", value: "22 kW" },
-      { label: "Supply", value: "Three-phase 400V" },
-      { label: "Current", value: "32 A" },
-      { label: "Display", value: "4.3 inch" },
+      { label: "Made in", value: "Belgium" },
+      { label: "Metering", value: "MID certified" },
+      { label: "Protection", value: "IP54 / IK10" },
     ],
 
-    capabilitiesHeading: "Built for the way power works here.",
-    capabilities: JENSONN_PROTECTION,
+    capabilitiesHeading: "Built for connected charging.",
+    capabilities: [
+      {
+        title: "Residual current protection built in",
+        body: "A 6 mA DC residual current monitor and a 30 mA type A RCD sit inside the unit rather than being left to the distribution board.",
+      },
+      {
+        title: "IP54 and IK10",
+        body: "Protected against dust and splashing water, and rated for heavy impacts — suited to garages, car parks and outdoor walls.",
+      },
+      {
+        title: "Open charging protocol",
+        body: "OCPP 1.6J over Ethernet, so the charger works with charge-point management platforms, not only Smappee's own.",
+      },
+      {
+        title: "Controlled access",
+        body: "Sessions start by RFID card or QR code, with an RGB LED showing the charger's status at a glance.",
+      },
+    ],
 
     specs: [
       { label: "Rated output", value: "22 kW" },
-      { label: "Operating voltage", value: "400 Vac ± 15%" },
+      { label: "Operating voltage", value: "230 V / 400 V" },
       { label: "Rated current", value: "32 A" },
-      { label: "Connector", value: "Type 2" },
-      { label: "Communication", value: "Bluetooth / Wi-Fi" },
-      { label: "Interface", value: "4.3\" display + RFID reader" },
-      { label: "Dimensions", value: "360 × 195 × 90 mm" },
-      ...JENSONN_SPECS_COMMON,
+      { label: "Connector", value: "Type 2 cable or socket" },
+      { label: "Enclosure rating", value: "IP54 / IK10" },
+      { label: "Interface", value: "RGB LED + RFID / QR" },
+      { label: "Communication", value: "Ethernet 100BASE-T" },
+      { label: "Protocol", value: "OCPP 1.6J, ready for 2.0.1" },
+      { label: "Metering", value: "MID certified, class B" },
+      { label: "Residual current", value: "6 mA DC RCM + 30 mA RCD type A" },
+      { label: "Operating temperature", value: "-25°C to +50°C" },
+      { label: "Dimensions", value: "300 × 300 × 110 mm" },
+      { label: "Origin", value: "Developed and manufactured in Belgium" },
     ],
 
     documents: [
       {
-        label: "22kW product specification",
-        file: "/docs/jensonn-22kw-specification.pdf",
-        size: "PDF",
+        label: "Technical specifications — cable version",
+        file: "/docs/smappee-ev-wall-cable-specification.pdf",
+        size: "PDF · 0.6 MB",
+      },
+      {
+        label: "Technical specifications — socket version",
+        file: "/docs/smappee-ev-wall-socket-specification.pdf",
+        size: "PDF · 0.5 MB",
+      },
+      {
+        label: "Quick install guide",
+        file: "/docs/smappee-ev-wall-quick-install-guide.pdf",
+        size: "PDF · 7.6 MB",
+      },
+      {
+        label: "Install and operate guide",
+        file: "/docs/smappee-ev-wall-install-guide.pdf",
+        size: "PDF · 3.2 MB",
       },
     ],
   },

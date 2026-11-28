@@ -48,7 +48,7 @@ import { EV_PRODUCTS, type EVProduct } from "@/lib/evProducts";
 const PRICES: Record<string, string> = {
   "7kw-ac": "From PKR 80,000",
   "11kw-ac": "From PKR 150,000",
-  "22kw-ac": "From PKR 225,000",
+  "22kw-ac": "From PKR 280,000", // Smappee EV Wall
   "30kw-dc": "Call to enquire",
   "60kw-dc": "Call to enquire",
 };

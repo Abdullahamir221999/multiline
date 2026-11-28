@@ -65,25 +65,20 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
   },
 
   /* =====================================================
-      22 kW — two units on one page
-
-      Multiline stocks both a Jensonn and a Smappee at
-      22 kW. Same page, two variants (see TWENTY_TWO_KW
-      below); this entry is the page's own identity and
-      carries the lower of the two prices.
+      22 kW — Smappee EV Wall only (client, 28 Nov 2026)
   ===================================================== */
   {
-    name: "22kW Smart Charger",
+    name: "Smappee EV Wall 22kW",
     slug: "22kw-smart-charger",
     category: "AC",
     power: "22 kW",
     application: "Home / Commercial",
     description:
-      "Higher-output AC charging for compatible vehicles and sites.",
+      "100% European made — developed and manufactured in Belgium.",
     connector: "Type 2",
-    price: "From PKR 225,000",
+    price: "From PKR 280,000",
     image: "/images/products/22kw-jensonn-ac4.png",
-    heroImage: "/images/products/22kw-jensonn-ac.png",
+    heroImage: "/images/products/22kw-smapee-ac.png",
     imagePosition: "center",
     available: true,
   },

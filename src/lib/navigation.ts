@@ -64,9 +64,9 @@ export const EV_DROPDOWN: DropdownColumn[] = [
         description: "Three-phase, twice the speed",
       },
       {
-        label: "22kW Smart Charger",
+        label: "Smappee EV Wall 22kW",
         href: "/products/22kw-smart-charger",
-        description: "Fastest AC, for shared sites",
+        description: "European made, smart metering",
       },
     ],
   },
