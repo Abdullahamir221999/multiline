@@ -156,11 +156,11 @@ export const EVProductPage = ({ page }: { page: ProductPage }) => {
                 </p>
               )}
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <button
                   type="button"
                   onClick={() => openQuote()}
-                  className="inline-flex h-[54px] items-center justify-center rounded-full bg-brand px-7 text-[14px] font-semibold text-white transition-colors hover:bg-brand-dark"
+                  className="inline-flex h-[54px] shrink-0 items-center whitespace-nowrap justify-center rounded-full bg-brand px-7 text-[14px] font-semibold text-white transition-colors hover:bg-brand-dark"
                 >
                   {ctaLabel}
                   <span aria-hidden="true" className="ml-2.5 text-accent">
@@ -173,7 +173,7 @@ export const EVProductPage = ({ page }: { page: ProductPage }) => {
                     href={page.externalLink.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-[54px] items-center justify-center rounded-full border border-white/35 px-7 text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10"
+                    className="inline-flex h-[54px] shrink-0 items-center whitespace-nowrap justify-center rounded-full border border-white/35 px-7 text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10"
                   >
                     {page.externalLink.label}
                     <ArrowUpRight
@@ -188,7 +188,7 @@ export const EVProductPage = ({ page }: { page: ProductPage }) => {
                   <button
                     type="button"
                     onClick={() => scrollToSection("documents")}
-                    className="inline-flex h-[54px] items-center justify-center rounded-full border border-white/35 px-7 text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10"
+                    className="inline-flex h-[54px] shrink-0 items-center whitespace-nowrap justify-center rounded-full border border-white/35 px-7 text-[14px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10"
                   >
                     Technical documents
                   </button>
