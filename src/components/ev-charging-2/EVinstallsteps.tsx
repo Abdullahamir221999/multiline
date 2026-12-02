@@ -46,15 +46,6 @@ const STEPS: Step[] = [
   },
 ];
 
-/*
- * Adjust these two values after we have the final
- * transparent charger image.
- */
-const LED_POSITION = {
-  top: "30.5%",
-  left: "50%",
-};
-
 /* All four steps show at once and the charger stays lit —
    the client didn't want steps popping in and out on scroll. */
 
@@ -110,30 +101,18 @@ export const EVInstallSteps = () => {
           </ol>
         </div>
 
-        {/* RIGHT — CHARGER, LED ON */}
+        {/* RIGHT — CHARGER (LEDs lit in the photo itself) */}
 
         <div className="relative mx-auto flex h-[420px] w-full max-w-[380px] items-center justify-center lg:h-[72vh] lg:max-h-[680px] lg:min-h-[560px] lg:max-w-[560px]">
           <div className="absolute h-[280px] w-[280px] rounded-full bg-brand/[0.08] blur-[70px] lg:h-[470px] lg:w-[470px] lg:blur-[80px]" />
 
           <div className="relative h-full w-full">
             <Image
-              src="/images/ev-charging/charger-hero.png"
-              alt="Multiline EV charger"
+              src="/images/ev-charging/dc-charger-multiline.png"
+              alt="Jensonn DC fast charger with Multiline sticker"
               fill
               sizes="(min-width: 1024px) 560px, 380px"
-              className="object-contain"
-            />
-
-            <span
-              aria-hidden="true"
-              style={LED_POSITION}
-              className="absolute h-[110px] w-[110px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/35 opacity-50 blur-[30px]"
-            />
-
-            <span
-              aria-hidden="true"
-              style={LED_POSITION}
-              className="absolute h-[12px] w-[12px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_20px_7px_rgba(242,202,48,0.8)]"
+              className="object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.16)]"
             />
           </div>
         </div>

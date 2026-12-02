@@ -29,6 +29,7 @@ export type DropdownColumn = {
 const MAIN_SITE = "https://multiline.com.pk";
 
 export const PRIMARY_NAV: NavItem[] = [
+  { label: "Home", href: MAIN_SITE },
   { label: "EV Charging", href: "/ev-chargers" },
   { label: "Solar", href: `${MAIN_SITE}/renewables.php` },
   { label: "Generators", href: `${MAIN_SITE}/generators.php` },

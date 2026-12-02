@@ -131,7 +131,7 @@ export const EV_PRODUCTS: EVProduct[] = [
     id: "60kw-dc",
     title: "60kW DC Fast Charger",
     category: "DC Chargers",
-    image: "/images/products/60kw-dc2.png",
+    image: "/images/ev-charging/dc-charger-multiline.png",
     description:
       "Commercial fast charging designed for higher-utilisation locations.",
     summary:
@@ -150,7 +150,7 @@ export const EV_PRODUCTS: EVProduct[] = [
     id: "80kw-dc",
     title: "80kW DC Fast Charger",
     category: "DC Chargers",
-    image: "/images/products/60kw-dc2.png",
+    image: "/images/ev-charging/dc-charger-multiline.png",
     description:
       "High-output charging for fleet depots and busy public sites.",
     summary:
@@ -168,7 +168,7 @@ export const EV_PRODUCTS: EVProduct[] = [
     id: "120kw-dc",
     title: "120kW DC Fast Charger",
     category: "DC Chargers",
-    image: "/images/products/60kw-dc2.png",
+    image: "/images/ev-charging/dc-charger-multiline.png",
     description:
       "High-output charging infrastructure for fleets and public networks.",
     summary:
@@ -186,7 +186,7 @@ export const EV_PRODUCTS: EVProduct[] = [
     id: "180kw-dc",
     title: "180kW DC Fast Charger",
     category: "DC Chargers",
-    image: "/images/products/60kw-dc2.png",
+    image: "/images/ev-charging/dc-charger-multiline.png",
     description:
       "The highest output in the range, for highway and high-traffic charging points.",
     summary:

@@ -79,12 +79,12 @@ export const EVHero = () => {
           {/* IMAGE */}
 
           <Image
-            src="/images/ev-charging/hero.png"
+            src="/images/ev-charging/hero-carport.jpg"
             alt="Multiline EV charger installed at a home in Pakistan"
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className="object-cover object-[72%_50%]"
           />
 
           {/* Legibility scrim — heavier at the bottom where the
