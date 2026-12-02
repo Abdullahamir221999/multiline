@@ -93,32 +93,61 @@ export const EVChargerFinder = () => {
     []
   );
 
-  const models = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          EV_VEHICLES.filter(
-            (vehicle) => vehicle.brand === brand
-          ).map((vehicle) => vehicle.model)
-        )
-      ).sort(),
-    [brand]
-  );
+  /* Variants only get their own entry when they charge
+     differently — the European Taycan takes 22 kW on Type 2,
+     the Japanese import 7 kW on Type 1. Everything else
+     shows once per model. */
+  const modelOptions = useMemo<Option[]>(() => {
+    const forBrand = EV_VEHICLES.filter(
+      (vehicle) => vehicle.brand === brand
+    );
+
+    const names = Array.from(
+      new Set(forBrand.map((vehicle) => vehicle.model))
+    );
+
+    return names
+      .flatMap((name) => {
+        const variants = forBrand.filter(
+          (vehicle) => vehicle.model === name
+        );
+
+        const differs =
+          new Set(
+            variants.map(
+              (vehicle) =>
+                `${vehicle.maxAC}|${vehicle.connector ?? ""}`
+            )
+          ).size > 1;
+
+        return differs
+          ? variants.map((vehicle) => ({
+              value: `${name}::${vehicle.variant ?? ""}`,
+              label: `${name} (${vehicle.variant})`,
+            }))
+          : [{ value: name, label: name }];
+      })
+      .sort((a, b) => a.label.localeCompare(b.label));
+  }, [brand]);
 
   /* =====================================================
       SELECTED VEHICLE
 
       No year any more — brand + model resolves directly.
-      If several entries share a brand/model, the lowest
-      maxAC wins so the recommendation is never optimistic.
+      A plain model value means every variant charges the
+      same; a "model::variant" value picks that variant.
   ===================================================== */
 
   const selectedVehicle = useMemo(() => {
     if (!brand || !model) return undefined;
 
+    const [name, variant] = model.split("::");
+
     const matches = EV_VEHICLES.filter(
       (vehicle) =>
-        vehicle.brand === brand && vehicle.model === model
+        vehicle.brand === brand &&
+        vehicle.model === name &&
+        (variant === undefined || (vehicle.variant ?? "") === variant)
     );
 
     if (matches.length === 0) return undefined;
@@ -183,7 +212,11 @@ export const EVChargerFinder = () => {
   const canSearch = Boolean(brand && model && supply);
   const showResult = searched && Boolean(selectedVehicle);
 
-  const vehicleLabel = [brand, model].filter(Boolean).join(" ");
+  const modelLabel =
+    modelOptions.find((option) => option.value === model)?.label ??
+    model;
+
+  const vehicleLabel = [brand, modelLabel].filter(Boolean).join(" ");
 
   const supplyLabel =
     SUPPLY_OPTIONS.find((option) => option.value === supply)?.label ??
@@ -266,7 +299,7 @@ export const EVChargerFinder = () => {
             label="Model"
             value={model}
             placeholder="Select model"
-            options={toOptions(models)}
+            options={modelOptions}
             disabled={!brand}
             onChange={(value) => {
               setModel(value);
