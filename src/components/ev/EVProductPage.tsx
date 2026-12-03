@@ -405,7 +405,7 @@ export const EVProductPage = ({ page }: { page: ProductPage }) => {
                       alt={product.name}
                       fill
                       sizes="(min-width: 768px) 33vw, 100vw"
-                      className="object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.16)]"
+                      className="object-contain"
                     />
                   </div>
 
@@ -526,7 +526,7 @@ export const EVProductPage = ({ page }: { page: ProductPage }) => {
                         alt=""
                         fill
                         sizes="(min-width: 1024px) 33vw, 50vw"
-                        className="object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.16)] transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                        className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                       />
                     )}
                   </div>

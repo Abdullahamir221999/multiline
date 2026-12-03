@@ -36,7 +36,7 @@ export const EV_PRODUCTS: EVProduct[] = [
     id: "7kw-ac",
     title: "7kW Home EV Charger",
     category: "AC Chargers",
-    image: "/images/products/7kw-jenson-ac6.png",
+    image: "/images/products/7kw-jensonn-shadow.png",
     description:
       "Compact home charging solution for everyday residential use.",
     summary:
@@ -55,7 +55,7 @@ export const EV_PRODUCTS: EVProduct[] = [
     id: "11kw-ac",
     title: "11kW Home EV Charger",
     category: "AC Chargers",
-    image: "/images/products/7kw-jenson-ac6.png",
+    image: "/images/products/7kw-jensonn-shadow.png",
     description:
       "Fast and practical three-phase home charging for compatible EVs.",
     summary:
@@ -95,7 +95,7 @@ export const EV_PRODUCTS: EVProduct[] = [
     id: "20kw-dc",
     title: "20kW DC Fast Charger",
     category: "DC Chargers",
-    image: "/images/products/20kw-dc2.png",
+    image: "/images/products/dc-wallbox-multiline-shadow.png",
     description:
       "Compact DC fast charging for commercial and fleet environments.",
     summary:
@@ -114,7 +114,7 @@ export const EV_PRODUCTS: EVProduct[] = [
     id: "40kw-dc",
     title: "40kW DC Fast Charger",
     category: "DC Chargers",
-    image: "/images/products/20kw-dc2.png",
+    image: "/images/products/dc-wallbox-multiline-shadow.png",
     description:
       "Mid-range DC charging for sites with steady turnover.",
     summary:
@@ -131,7 +131,7 @@ export const EV_PRODUCTS: EVProduct[] = [
     id: "60kw-dc",
     title: "60kW DC Fast Charger",
     category: "DC Chargers",
-    image: "/images/ev-charging/dc-charger-multiline.png",
+    image: "/images/products/dc-charger-multiline-shadow.png",
     description:
       "Commercial fast charging designed for higher-utilisation locations.",
     summary:
@@ -150,7 +150,7 @@ export const EV_PRODUCTS: EVProduct[] = [
     id: "80kw-dc",
     title: "80kW DC Fast Charger",
     category: "DC Chargers",
-    image: "/images/ev-charging/dc-charger-multiline.png",
+    image: "/images/products/dc-charger-multiline-shadow.png",
     description:
       "High-output charging for fleet depots and busy public sites.",
     summary:
@@ -168,7 +168,7 @@ export const EV_PRODUCTS: EVProduct[] = [
     id: "120kw-dc",
     title: "120kW DC Fast Charger",
     category: "DC Chargers",
-    image: "/images/ev-charging/dc-charger-multiline.png",
+    image: "/images/products/dc-charger-multiline-shadow.png",
     description:
       "High-output charging infrastructure for fleets and public networks.",
     summary:
@@ -186,7 +186,7 @@ export const EV_PRODUCTS: EVProduct[] = [
     id: "180kw-dc",
     title: "180kW DC Fast Charger",
     category: "DC Chargers",
-    image: "/images/ev-charging/dc-charger-multiline.png",
+    image: "/images/products/dc-charger-multiline-shadow.png",
     description:
       "The highest output in the range, for highway and high-traffic charging points.",
     summary:

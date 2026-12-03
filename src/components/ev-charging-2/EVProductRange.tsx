@@ -197,7 +197,7 @@ function ProductCard({
             alt={product.title}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.16)] transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+            className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.07]"
           />
         </div>
 

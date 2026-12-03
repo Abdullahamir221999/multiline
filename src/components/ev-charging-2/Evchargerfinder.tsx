@@ -538,7 +538,7 @@ function ChargerCard({
           alt={product.title}
           fill
           sizes="(min-width: 1024px) 280px, 50vw"
-          className="object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.16)]"
+          className="object-contain"
         />
       </div>
 

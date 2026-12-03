@@ -108,11 +108,11 @@ export const EVInstallSteps = () => {
 
           <div className="relative h-full w-full">
             <Image
-              src="/images/ev-charging/dc-charger-multiline.png"
+              src="/images/products/dc-charger-multiline-shadow.png"
               alt="Jensonn DC fast charger with Multiline sticker"
               fill
               sizes="(min-width: 1024px) 560px, 380px"
-              className="object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.16)]"
+              className="object-contain"
             />
           </div>
         </div>
