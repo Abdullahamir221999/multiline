@@ -102,10 +102,10 @@ export default function Footer() {
 
               <li>
                 <a
-                  href="mailto:info@multiline.pk"
+                  href="mailto:ev@multiline.com.pk"
                   className="transition-colors duration-200 hover:text-brand"
                 >
-                  info@multiline.pk
+                  ev@multiline.com.pk
                 </a>
               </li>
             </ul>

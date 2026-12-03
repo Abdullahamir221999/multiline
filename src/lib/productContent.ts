@@ -127,7 +127,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
       {
         title: "No supply upgrade needed",
         body: "Runs on the single-phase 230V connection already at your property. Our engineers confirm your load can carry it before installation.",
-        image: "/images/products/features/7kw-supply.png",
+        image: "/images/products/features/7kw-install-outdoor.jpg",
       },
       {
         title: "Card or app, your choice",
@@ -137,7 +137,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
       {
         title: "Wall or pedestal",
         body: "At 360 × 195 × 95 mm it sits flat against a garage or boundary wall, or on a floor pedestal where there's no wall to use.",
-        image: "/images/products/features/7kw-mount.png",
+        image: "/images/products/features/7kw-install-indoor.jpg",
       },
     ],
 
@@ -260,18 +260,16 @@ export const PRODUCT_PAGES: ProductPage[] = [
       href: "https://www.smappee.com/eu/products/ev-wall",
     },
 
-    /* TODO: Smappee-specific feature photos. One image for now
-       so nothing renders broken. */
     features: [
       {
         title: "Made in Belgium",
         body: "Developed and manufactured in Belgium by Smappee, built to European standards.",
-        image: "/images/products/22kw-smapee-ac.png",
+        image: "/images/products/features/smappee-ev-wall-car.webp",
       },
       {
         title: "Smart load management",
         body: "Supports dynamic load management, sharing the available supply between the car and the rest of the building.",
-        image: "/images/products/22kw-smapee-ac.png",
+        image: "/images/products/features/smappee-plug.webp",
       },
       {
         title: "Certified metering",

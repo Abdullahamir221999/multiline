@@ -191,14 +191,21 @@ function ProductCard({
 
         {/* IMAGE */}
 
-        <div className="relative my-8 h-[220px] w-full lg:h-[260px]">
-          <Image
-            src={product.image}
-            alt={product.title}
-            fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.07]"
-          />
+        {/* Scaled by displayScale and bottom-aligned, so a
+            wallbox sits smaller than a floor-standing unit. */}
+        <div className="my-8 flex h-[220px] w-full items-end justify-center lg:h-[260px]">
+          <div
+            className="relative w-full"
+            style={{ height: `${(product.displayScale ?? 1) * 100}%` }}
+          >
+            <Image
+              src={product.image}
+              alt={product.title}
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+            />
+          </div>
         </div>
 
         {/* PRICE */}

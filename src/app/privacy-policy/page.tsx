@@ -158,10 +158,10 @@ export default function PrivacyPolicyPage() {
             For any question about this policy, or to make any of the requests above,
             write to us at{' '}
             <a
-              href="mailto:info@multiline.com.pk"
+              href="mailto:ev@multiline.com.pk"
               className="font-medium text-blue-700 underline underline-offset-2"
             >
-              info@multiline.com.pk
+              ev@multiline.com.pk
             </a>
             .
           </p>

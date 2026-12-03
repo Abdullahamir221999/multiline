@@ -532,14 +532,21 @@ function ChargerCard({
 
       {/* IMAGE */}
 
-      <div className="relative mt-4 h-[130px] w-full">
-        <Image
-          src={product.image}
-          alt={product.title}
-          fill
-          sizes="(min-width: 1024px) 280px, 50vw"
-          className="object-contain"
-        />
+      <div className="mt-4 flex h-[130px] w-full items-end justify-center">
+        <div
+          className="relative w-full"
+          style={{
+            height: `${Math.min(1, product.displayScale ?? 1) * 100}%`,
+          }}
+        >
+          <Image
+            src={product.image}
+            alt={product.title}
+            fill
+            sizes="(min-width: 1024px) 280px, 50vw"
+            className="object-contain object-bottom"
+          />
+        </div>
       </div>
 
       {/* BODY */}

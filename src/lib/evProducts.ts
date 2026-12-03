@@ -29,11 +29,20 @@ export type EVProduct = {
   protection?: string;
 
   href?: string;
+
+  /**
+   * Image height relative to the tallest unit (a floor-standing
+   * DC charger = 1), so products read at roughly their real
+   * size next to each other. Not to scale — compressed so the
+   * small wallboxes stay legible.
+   */
+  displayScale?: number;
 };
 
 export const EV_PRODUCTS: EVProduct[] = [
   {
     id: "7kw-ac",
+    displayScale: 1,
     title: "7kW Home EV Charger",
     category: "AC Chargers",
     image: "/images/products/7kw-jensonn-shadow.png",
@@ -53,6 +62,7 @@ export const EV_PRODUCTS: EVProduct[] = [
 
   {
     id: "11kw-ac",
+    displayScale: 1,
     title: "11kW Home EV Charger",
     category: "AC Chargers",
     image: "/images/products/7kw-jensonn-shadow.png",
@@ -74,6 +84,7 @@ export const EV_PRODUCTS: EVProduct[] = [
 
   {
     id: "22kw-ac",
+    displayScale: 1,
     title: "Smappee EV Wall 22kW",
     category: "AC Chargers",
     image: "/images/products/22kw-jensonn-ac4.png",
@@ -93,6 +104,7 @@ export const EV_PRODUCTS: EVProduct[] = [
 
   {
     id: "20kw-dc",
+    displayScale: 0.78,
     title: "20kW DC Fast Charger",
     category: "DC Chargers",
     image: "/images/products/dc-wallbox-multiline-shadow.png",
@@ -112,6 +124,7 @@ export const EV_PRODUCTS: EVProduct[] = [
 
   {
     id: "40kw-dc",
+    displayScale: 0.78,
     title: "40kW DC Fast Charger",
     category: "DC Chargers",
     image: "/images/products/dc-wallbox-multiline-shadow.png",
@@ -129,6 +142,7 @@ export const EV_PRODUCTS: EVProduct[] = [
   },
   {
     id: "60kw-dc",
+    displayScale: 1,
     title: "60kW DC Fast Charger",
     category: "DC Chargers",
     image: "/images/products/dc-charger-multiline-shadow.png",
@@ -148,6 +162,7 @@ export const EV_PRODUCTS: EVProduct[] = [
 
   {
     id: "80kw-dc",
+    displayScale: 1,
     title: "80kW DC Fast Charger",
     category: "DC Chargers",
     image: "/images/products/dc-charger-multiline-shadow.png",
@@ -166,6 +181,7 @@ export const EV_PRODUCTS: EVProduct[] = [
 
   {
     id: "120kw-dc",
+    displayScale: 1,
     title: "120kW DC Fast Charger",
     category: "DC Chargers",
     image: "/images/products/dc-charger-multiline-shadow.png",
@@ -184,6 +200,7 @@ export const EV_PRODUCTS: EVProduct[] = [
 
   {
     id: "180kw-dc",
+    displayScale: 1,
     title: "180kW DC Fast Charger",
     category: "DC Chargers",
     image: "/images/products/dc-charger-multiline-shadow.png",
