@@ -226,15 +226,17 @@ export const EVProductPage = ({ page }: { page: ProductPage }) => {
           {page.features.map((feature, index) => (
             <Reveal key={feature.title} delay={index * 0.08}>
               <article className="flex h-full flex-col overflow-hidden rounded-[24px] bg-white">
-                <div className="relative aspect-[4/3] w-full bg-canvas-deep">
-                  <Image
-                    src={feature.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
+                {feature.image && (
+                  <div className="relative aspect-[4/3] w-full bg-canvas-deep">
+                    <Image
+                      src={feature.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
 
                 <div className="p-6">
                   <h3 className="text-[19px] font-semibold leading-[1.2] tracking-[-0.02em] text-ink">
@@ -395,7 +397,15 @@ export const EVProductPage = ({ page }: { page: ProductPage }) => {
             </h2>
           </Reveal>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div
+            className={`mt-10 grid gap-6 ${
+              products.length === 2
+                ? "md:grid-cols-2"
+                : products.length === 4
+                  ? "md:grid-cols-2 lg:grid-cols-4"
+                  : "md:grid-cols-3"
+            }`}
+          >
             {products.map((product, index) => (
               <Reveal key={product.slug} delay={index * 0.08}>
                 <div className="flex h-full flex-col rounded-[24px] bg-white p-6">

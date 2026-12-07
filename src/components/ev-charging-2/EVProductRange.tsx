@@ -28,8 +28,8 @@ const PRODUCT_PAGE_BY_ID: Record<string, string> = {
   "7kw-ac": "7kw-home-charger",
   "11kw-ac": "11kw-home-charger",
   "22kw-ac": "22kw-smart-charger",
-  "20kw-dc": "dc-fast-charging",
-  "40kw-dc": "dc-fast-charging",
+  "20kw-dc": "dc-wall-chargers",
+  "40kw-dc": "dc-wall-chargers",
   "60kw-dc": "dc-fast-charging",
   "80kw-dc": "dc-fast-charging",
   "120kw-dc": "dc-fast-charging",
@@ -108,6 +108,16 @@ export const EVProductRange = () => {
             />
           ))}
         </div>
+
+        <p className="mt-14 text-center text-[15px] text-ink-soft">
+          Need a stand or an adapter?{" "}
+          <Link
+            href="/products/accessories"
+            className="font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
+          >
+            See accessories
+          </Link>
+        </p>
       </div>
     </section>
   );

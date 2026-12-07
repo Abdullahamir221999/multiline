@@ -15,7 +15,8 @@ import type { CatalogProduct } from "@/lib/products";
 export type Feature = {
   title: string;
   body: string;
-  image: string;
+  /** Optional — without one the tile renders as a text card. */
+  image?: string;
 };
 
 export type Highlight = {
@@ -192,17 +193,14 @@ export const PRODUCT_PAGES: ProductPage[] = [
       {
         title: "Matches most EVs exactly",
         body: "The majority of electric cars cap their onboard AC charging at 11kW. This meets that ceiling without paying for headroom the vehicle can't use.",
-        image: "/images/products/features/11kw-match.jpg",
       },
       {
         title: "4.3-inch display",
         body: "Live voltage, current, power and session energy on the unit itself — not buried in an app you have to open to check whether it's charging.",
-        image: "/images/products/features/11kw-display.jpg",
       },
       {
         title: "Connected three ways",
         body: "Bluetooth, Wi-Fi and 4G, so the charger stays reachable even where home internet doesn't reach the garage.",
-        image: "/images/products/features/11kw-connectivity.jpg",
       },
     ],
 
@@ -346,13 +344,84 @@ export const PRODUCT_PAGES: ProductPage[] = [
   },
 
   /* =====================================================
-      DC — one page, whole range
+      DC — WALL-MOUNTED (20 / 40 kW)
+  ===================================================== */
+  {
+    slug: "dc-wall-chargers",
+    productSlugs: ["20kw-dc-fast-charger", "40kw-dc-fast-charger"],
+    category: "DC",
+
+    eyebrow: "DC Charging · Wall-mounted",
+    title: "Wall-mounted DC chargers",
+    lede: "20kW and 40kW DC charging in a compact wall-mounted unit — for workplaces, showrooms, restaurants and small fleets where cars stop for an hour or two.",
+
+    introHeading: "DC speed without a forecourt.",
+    introBody:
+      "A wall-mounted DC charger feeds the battery directly, so a car gains a useful charge in the time it takes to have lunch or a meeting. It mounts on an existing wall, with no plinth or civil works, which keeps the installation simple. Multiline assesses the supply, installs the unit and supports it nationwide.",
+
+    features: [
+      {
+        title: "20kW or 40kW",
+        body: "Two outputs in the same wall-mounted body — matched to how long vehicles stay and what the site's supply can carry.",
+      },
+      {
+        title: "Mounts on any solid wall",
+        body: "No foundation or civil works. The unit fixes to a wall beside the parking bay, with cabling routed from the distribution board.",
+      },
+      {
+        title: "Card or app control",
+        body: "Sessions start by RFID card, and the display shows charging power, energy delivered and session status.",
+      },
+    ],
+
+    highlights: [
+      { label: "Output", value: "20 / 40 kW" },
+      { label: "Supply", value: "Three-phase 400V" },
+      { label: "Connector", value: "CCS2" },
+      { label: "Best for", value: "Workplaces" },
+    ],
+
+    capabilitiesHeading: "Commercial charging, kept simple.",
+    capabilities: [
+      {
+        title: "Site and load assessment",
+        body: "We confirm what the site's supply can carry before specifying a unit, and quote any upgrade as part of the same job.",
+      },
+      {
+        title: "Wall installation",
+        body: "Mounting, cable routing, protection and commissioning handled by our own engineering team.",
+      },
+      {
+        title: "CCS2 standard",
+        body: "The DC connector used across the electric vehicles sold in Pakistan.",
+      },
+      {
+        title: "Ongoing support",
+        body: "Multiline has supported charging installations nationwide since 2014.",
+      },
+    ],
+
+    /* TODO: no DC datasheet supplied yet — catalogue figures. */
+    specs: [
+      { label: "Output", value: "20 kW / 40 kW" },
+      { label: "Supply", value: "Three-phase 400V" },
+      { label: "Connector", value: "CCS2" },
+      { label: "Installation", value: "Wall-mounted" },
+      { label: "Access", value: "RFID card" },
+      { label: "Application", value: "Workplace, retail, small fleet" },
+    ],
+
+    documents: [],
+  },
+
+  /* =====================================================
+      DC — FLOOR-STANDING (60 / 80 / 120 / 180 kW)
+      Slug kept from the old single DC page so existing
+      links still land somewhere sensible.
   ===================================================== */
   {
     slug: "dc-fast-charging",
     productSlugs: [
-      "20kw-dc-fast-charger",
-      "40kw-dc-fast-charger",
       "60kw-dc-fast-charger",
       "80kw-dc-fast-charger",
       "120kw-dc-fast-charger",
@@ -360,37 +429,34 @@ export const PRODUCT_PAGES: ProductPage[] = [
     ],
     category: "DC",
 
-    eyebrow: "DC Fast Charging",
-    title: "DC fast charging",
-    lede: "Commercial charging infrastructure from 20kW to 180kW — for fleets, forecourts and public charging points where a useful charge has to happen inside a short stop.",
+    eyebrow: "DC Fast Charging · Floor-standing",
+    title: "DC fast charging stations",
+    lede: "Floor-standing DC chargers from 60kW to 180kW — for fleets, fuel stations, highways and public charging points where a useful charge has to happen inside a short stop.",
 
     introHeading: "Charging measured in minutes, not hours.",
     introBody:
-      "DC charging bypasses the vehicle's onboard converter and feeds the battery directly, which is why it's faster by an order of magnitude. It's infrastructure rather than an appliance: the unit is one part of a project that includes the supply, the civil work and the siting. Multiline handles all of it.",
+      "DC charging bypasses the vehicle's onboard converter and feeds the battery directly, which is why it's faster by an order of magnitude. At this scale it's infrastructure rather than an appliance: the unit is one part of a project that includes the supply, the civil work and the siting. Multiline handles all of it.",
 
     features: [
       {
-        title: "20kW to 180kW",
-        body: "Output matched to how long vehicles actually stop — a restaurant and a highway forecourt need very different units.",
-        image: "/images/products/features/dc-range.jpg",
+        title: "60kW to 180kW",
+        body: "Output matched to how long vehicles actually stop — a hotel car park and a highway forecourt need very different units.",
       },
       {
-        title: "Fleet and public sites",
-        body: "Built for depots, fuel stations, hotels and commercial parking where utilisation is high and downtime costs money.",
-        image: "/images/products/features/dc-fleet.jpg",
+        title: "Two cars at once",
+        body: "Dual connectors let two vehicles charge from one unit, which matters where bays are busy and space is tight.",
       },
       {
         title: "Full project delivery",
         body: "Supply assessment, civil works, installation and commissioning — handled as one piece of work with one point of contact.",
-        image: "/images/products/features/dc-project.jpg",
       },
     ],
 
     highlights: [
-      { label: "Output", value: "20–120 kW" },
+      { label: "Output", value: "60–180 kW" },
       { label: "Supply", value: "Three-phase 400V" },
       { label: "Connector", value: "CCS2" },
-      { label: "Application", value: "Commercial" },
+      { label: "Application", value: "Public & fleet" },
     ],
 
     capabilitiesHeading: "Delivered as a project, not a product.",
@@ -405,7 +471,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
       },
       {
         title: "CCS2 standard",
-        body: "The connector standard used across the electric vehicles sold in Pakistan.",
+        body: "The DC connector used across the electric vehicles sold in Pakistan.",
       },
       {
         title: "Ongoing support",
@@ -413,14 +479,14 @@ export const PRODUCT_PAGES: ProductPage[] = [
       },
     ],
 
-    /* TODO: no DC datasheet supplied yet — these are the
-       figures from the catalogue, not a spec sheet. */
+    /* TODO: no DC datasheet supplied yet — catalogue figures. */
     specs: [
-      { label: "Output range", value: "20 / 40 / 60 / 80 / 120 / 180 kW" },
+      { label: "Output range", value: "60 / 80 / 120 / 180 kW" },
       { label: "Supply", value: "Three-phase 400V" },
-      { label: "Connector", value: "CCS2" },
-      { label: "Installation", value: "Floor-mounted" },
-      { label: "Application", value: "Commercial, fleet, public" },
+      { label: "Connector", value: "CCS2, dual outlet" },
+      { label: "Installation", value: "Floor-standing" },
+      { label: "Access", value: "RFID card" },
+      { label: "Application", value: "Fleet, forecourt, public" },
     ],
 
     documents: [],

@@ -10,11 +10,14 @@ import { PRODUCT_PAGES, getProductPage } from "@/lib/productContent";
     File goes at:
       src/app/ev-charging/products/[slug]/page.tsx
 
-    Four slugs:
+    Slugs come from PRODUCT_PAGES:
       7kw-home-charger
       11kw-home-charger
       22kw-smart-charger
-      dc-fast-charging
+      dc-wall-chargers      (20 / 40 kW)
+      dc-fast-charging      (60 – 180 kW)
+
+    /products/accessories is its own static route.
 ========================================================= */
 
 export function generateStaticParams() {

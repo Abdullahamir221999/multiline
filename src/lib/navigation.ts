@@ -75,9 +75,19 @@ export const EV_DROPDOWN: DropdownColumn[] = [
     heading: "Commercial",
     links: [
       {
-        label: "DC Fast Charging",
+        label: "Wall-mounted DC",
+        href: "/products/dc-wall-chargers",
+        description: "20kW and 40kW, for workplaces",
+      },
+      {
+        label: "DC Fast Charging Stations",
         href: "/products/dc-fast-charging",
-        description: "20kW to 120kW infrastructure",
+        description: "60kW to 180kW, floor-standing",
+      },
+      {
+        label: "Accessories",
+        href: "/products/accessories",
+        description: "Stands, adapters and more",
       },
     ],
   },
