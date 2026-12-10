@@ -30,9 +30,7 @@ export const ACCESSORIES: Accessory[] = [
     description:
       "Lets a Type 1 charging cable plug into a car with a Type 2 inlet.",
     price: "PKR 15,000",
-    /* TODO: no photo of this one in the brochure — shares the
-       Type 2 to Type 1 image until a product shot arrives. */
-    image: "/images/accessories/adapter-type2-type1.png",
+    image: "/images/accessories/adapter-type1-type2.jpg",
   },
   {
     id: "type2-to-type1",
@@ -68,6 +66,6 @@ export const ACCESSORIES: Accessory[] = [
     description:
       "A freestanding pedestal for wallbox chargers, for sites without a suitable wall — car parks, driveways and forecourts.",
     price: "PKR 35,000",
-    image: "/images/accessories/floor-stand.jpg",
+    image: "/images/accessories/floor-stand.png",
   },
 ];

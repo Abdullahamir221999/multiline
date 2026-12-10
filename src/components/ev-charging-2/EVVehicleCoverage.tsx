@@ -91,7 +91,7 @@ export const EVVehicleCoverage = ({
     <section
       ref={sectionRef}
       id="vehicle-coverage"
-      className="scroll-mt-24 bg-canvas py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-24 bg-canvas py-16 sm:py-20 lg:py-16"
     >
       <div className="page-pad page-shell">
         {/* =====================================================
@@ -102,7 +102,7 @@ export const EVVehicleCoverage = ({
             stays one whole frame at every width.
         ===================================================== */}
 
-        <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-stretch lg:gap-16 xl:gap-20">
+        <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch lg:gap-12 xl:gap-16">
           {/* =====================================================
               LEFT
           ===================================================== */}
@@ -111,7 +111,7 @@ export const EVVehicleCoverage = ({
             {/* INTRO */}
 
             <motion.div {...reveal()}>
-              <h2 className="max-w-[570px] text-[38px] font-semibold leading-[1.03] tracking-[-0.035em] text-ink sm:text-[46px] lg:text-[50px]">
+              <h2 className="max-w-[570px] text-[38px] font-semibold leading-[1.03] tracking-[-0.035em] text-ink sm:text-[46px]">
                 Supporting the EVs
                 <br className="hidden sm:block" />{" "}
                 Pakistan drives.
@@ -159,12 +159,12 @@ export const EVVehicleCoverage = ({
                 at lg is what made the left side run long.
             ================================================= */}
 
-            <motion.div {...reveal(0.14)} className="mt-10">
+            <motion.div {...reveal(0.14)} className="mt-8">
               <p className="text-[14px] font-semibold text-ink">
                 We support all vehicles, including but not limited to:
               </p>
 
-              <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+              <div className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2 xl:grid-cols-3">
                 {EV_VEHICLE_GROUPS.map((vehicle) => (
                   <div key={vehicle.brand}>
                     <p className="text-[15px] font-semibold leading-[1.3] text-ink">
@@ -189,14 +189,14 @@ export const EVVehicleCoverage = ({
             {...reveal(0.12, 28)}
             className="relative flex flex-col"
           >
-            <div className="flex flex-1 items-center overflow-hidden rounded-[24px] bg-white p-4 shadow-[0_10px_40px_rgba(0,0,0,0.045)] sm:p-6">
+            <div className="relative flex flex-1 items-center overflow-hidden rounded-[24px] bg-white p-4 shadow-[0_10px_40px_rgba(0,0,0,0.045)] sm:p-6 lg:min-h-[460px]">
               {map ?? (
-                <div className="relative aspect-[16/11] w-full">
+                <div className="relative aspect-[785/841] w-full lg:absolute lg:inset-6 lg:aspect-auto lg:w-auto">
                   <Image
-                    src="/images/ev-charging/ac-chargers-map.jpg"
-                    alt="Multiline AC charger installations across Pakistan"
+                    src="/images/ev-charging/mec-sites-map.jpg"
+                    alt="Map of Multiline EV and DC fast charger installations across Pakistan"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    sizes="(max-width: 1024px) 100vw, 45vw"
                     className="object-contain"
                   />
                 </div>
@@ -205,8 +205,16 @@ export const EVVehicleCoverage = ({
 
             {/* SMALL MAP CAPTION */}
 
-            <p className="mt-3 text-center text-[12px] leading-[1.5] text-ink-faint">
-              Multiline EV charger installations across Pakistan
+            <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px] leading-[1.5] text-ink-faint">
+              <span>Multiline installations across Pakistan</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#5caade]" />
+                EV chargers
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#f2b62f]" />
+                DC fast chargers
+              </span>
             </p>
           </motion.div>
         </div>

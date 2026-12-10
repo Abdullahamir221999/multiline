@@ -78,8 +78,9 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     connector: "Type 2",
     price: "From PKR 280,000",
     image: "/images/products/22kw-jensonn-ac4.png",
-    heroImage: "/images/products/22kw-smapee-ac.png",
-    imagePosition: "center",
+    heroImage: "/images/products/smappee-ev-wall-hero.jpg",
+    /* Charger sits right of centre — keep it in frame on phones. */
+    imagePosition: "68% center",
     available: true,
   },
 

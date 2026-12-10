@@ -95,6 +95,7 @@ export const EVProductPage = ({ page }: { page: ProductPage }) => {
             priority
             sizes="100vw"
             className="object-cover"
+            style={{ objectPosition: hero.imagePosition ?? "center" }}
           />
         )}
 
@@ -216,6 +217,82 @@ export const EVProductPage = ({ page }: { page: ProductPage }) => {
           </div>
         </Reveal>
       </Section>
+
+      {/* =====================================================
+          02b — SPOTLIGHT (optional, e.g. Smappee solar)
+      ===================================================== */}
+
+      {page.spotlight && (
+        <Section className="pt-16 pb-6 lg:pt-20">
+          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1fr] lg:items-center">
+            <Reveal>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-brand">
+                {page.spotlight.eyebrow}
+              </p>
+
+              <h2 className="mt-4 max-w-[560px] text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[40px]">
+                {page.spotlight.heading}
+              </h2>
+
+              <div className="mt-6 max-w-[560px] space-y-4 text-[16px] leading-[1.7] text-ink-soft">
+                {page.spotlight.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+
+              <ul className="mt-8 max-w-[560px] space-y-3">
+                {page.spotlight.points.map((point) => (
+                  <li key={point.title} className="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[9px] h-[7px] w-[7px] shrink-0 rounded-full bg-accent"
+                    />
+                    <p className="text-[15px] leading-[1.6] text-ink-soft">
+                      <span className="font-semibold text-ink">
+                        {point.title}:
+                      </span>{" "}
+                      {point.body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+
+              {page.spotlight.claim && (
+                <p className="mt-8 max-w-[560px] border-l-2 border-brand pl-4 text-[15px] font-medium leading-[1.6] text-ink">
+                  {page.spotlight.claim}
+                </p>
+              )}
+
+              <div className="mt-8">
+                <p className="text-[14px] text-ink-soft">
+                  {page.spotlight.ctaLead}
+                </p>
+                <a
+                  href={createWhatsAppLink(page.spotlight.ctaMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex h-[50px] items-center justify-center rounded-full bg-brand px-6 text-[14px] font-semibold text-white transition-colors hover:bg-brand-dark"
+                >
+                  <WhatsAppIcon className="mr-2.5 h-[16px] w-[16px]" />
+                  {page.spotlight.ctaLabel}
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <div className="relative aspect-[1000/855] w-full overflow-hidden rounded-[24px] bg-[#f4f2ed]">
+                <Image
+                  src={page.spotlight.image}
+                  alt={page.spotlight.imageAlt}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-contain"
+                />
+              </div>
+            </Reveal>
+          </div>
+        </Section>
+      )}
 
       {/* =====================================================
           03 — FEATURES

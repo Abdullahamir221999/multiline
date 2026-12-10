@@ -65,6 +65,24 @@ export type ProductPage = {
 
   /** Optional link out to the manufacturer's own site. */
   externalLink?: { label: string; href: string };
+
+  /** Optional story section between the intro and the features. */
+  spotlight?: Spotlight;
+};
+
+export type Spotlight = {
+  eyebrow: string;
+  heading: string;
+  paragraphs: string[];
+  points: { title: string; body: string }[];
+  /** Short standout line under the points. */
+  claim?: string;
+  image: string;
+  imageAlt: string;
+  ctaLead: string;
+  ctaLabel: string;
+  /** Pre-filled WhatsApp message. */
+  ctaMessage: string;
 };
 
 /* ---------------------------------------------------------
@@ -138,7 +156,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
       {
         title: "Wall or pedestal",
         body: "At 360 × 195 × 95 mm it sits flat against a garage or boundary wall, or on a floor pedestal where there's no wall to use.",
-        image: "/images/products/features/7kw-install-indoor.jpg",
+        image: "/images/products/features/7kw-install-flatlay.jpg",
       },
     ],
 
@@ -193,14 +211,17 @@ export const PRODUCT_PAGES: ProductPage[] = [
       {
         title: "Matches most EVs exactly",
         body: "The majority of electric cars cap their onboard AC charging at 11kW. This meets that ceiling without paying for headroom the vehicle can't use.",
+        image: "/images/products/features/7kw-install-outdoor.jpg",
       },
       {
         title: "4.3-inch display",
         body: "Live voltage, current, power and session energy on the unit itself — not buried in an app you have to open to check whether it's charging.",
+        image: "/images/products/features/7kw-rfid.png",
       },
       {
         title: "Connected three ways",
         body: "Bluetooth, Wi-Fi and 4G, so the charger stays reachable even where home internet doesn't reach the garage.",
+        image: "/images/products/features/7kw-install-flatlay.jpg",
       },
     ],
 
@@ -258,6 +279,40 @@ export const PRODUCT_PAGES: ProductPage[] = [
       href: "https://www.smappee.com/eu/products/ev-wall",
     },
 
+    /* Copy from Multiline (Hamza, 10 Dec 2026), tightened. */
+    spotlight: {
+      eyebrow: "Solar-smart charging",
+      heading: "Net billing changed the maths. Charge on your own solar.",
+      paragraphs: [
+        "Under net billing, surplus solar sold to the grid earns a fraction of what you pay for grid power. Every unit you use yourself is now worth far more than one you export.",
+        "Your EV is the biggest place to use it — but a standard charger draws a fixed load whether your panels are producing or not. On a cloudy afternoon, that's grid power at full tariff.",
+        "Add the Smappee Infinity kit and the EV Wall follows your solar. Infinity measures your production and your home's consumption in real time, and the charger raises or lowers its power to match — so your car charges on surplus solar, not the grid.",
+      ],
+      points: [
+        {
+          title: "More solar used on-site",
+          body: "Your generation goes into your car instead of being exported at the low buyback rate.",
+        },
+        {
+          title: "Less grid dependence",
+          body: "Charging follows the sun, not a fixed schedule.",
+        },
+        {
+          title: "Built for net billing",
+          body: "Designed to maximise self-consumption.",
+        },
+      ],
+      claim:
+        "Smappee is currently the only EV charging system available in Pakistan that automatically scales its charging power to your live solar surplus.",
+      image: "/images/products/features/smappee-solar-diagram.png",
+      imageAlt:
+        "Diagram: Smappee Infinity clamps measure grid and solar power, and the Smappee EV Wall charges the car with the solar surplus",
+      ctaLead: "Planning solar, or already have it?",
+      ctaLabel: "Ask about a solar-charging setup",
+      ctaMessage:
+        "Hi Multiline, I'm interested in a Smappee solar-charging setup (EV Wall + Infinity kit).",
+    },
+
     features: [
       {
         title: "Made in Belgium",
@@ -272,7 +327,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
       {
         title: "Certified metering",
         body: "A MID-certified energy meter records every session accurately — useful where charging is billed or shared.",
-        image: "/images/products/22kw-smapee-ac.png",
+        image: "/images/products/smappee-ev-wall-hero.jpg",
       },
     ],
 
@@ -363,14 +418,17 @@ export const PRODUCT_PAGES: ProductPage[] = [
       {
         title: "20kW or 40kW",
         body: "Two outputs in the same wall-mounted body — matched to how long vehicles stay and what the site's supply can carry.",
+        image: "/images/products/features/dc-wall-lifestyle.jpg",
       },
       {
         title: "Mounts on any solid wall",
         body: "No foundation or civil works. The unit fixes to a wall beside the parking bay, with cabling routed from the distribution board.",
+        image: "/images/products/features/dc-wall-installation.jpg",
       },
       {
         title: "Card or app control",
         body: "Sessions start by RFID card, and the display shows charging power, energy delivered and session status.",
+        image: "/images/products/features/dc-wall-product.jpg",
       },
     ],
 
@@ -441,14 +499,17 @@ export const PRODUCT_PAGES: ProductPage[] = [
       {
         title: "60kW to 180kW",
         body: "Output matched to how long vehicles actually stop — a hotel car park and a highway forecourt need very different units.",
+        image: "/images/products/features/dc-floor-top.jpg",
       },
       {
         title: "Two cars at once",
         body: "Dual connectors let two vehicles charge from one unit, which matters where bays are busy and space is tight.",
+        image: "/images/products/features/dc-floor-dual.jpg",
       },
       {
         title: "Full project delivery",
         body: "Supply assessment, civil works, installation and commissioning — handled as one piece of work with one point of contact.",
+        image: "/images/products/features/dc-wall-installation.jpg",
       },
     ],
 
