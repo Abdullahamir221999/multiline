@@ -41,8 +41,9 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     connector: "Type 2",
     price: "From PKR 80,000",
     image: "/images/products/7kw-jensonn-shadow.png",
-    heroImage: "/images/products/7kw-hero.png",
-    imagePosition: "center",
+    heroImage: "/images/products/jensonn-ac-wall-hero.jpg",
+    /* Charger sits right of centre — keep it in frame on phones. */
+    imagePosition: "70% center",
     available: true,
   },
   {
@@ -59,8 +60,9 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     /* TODO: shares the 7kW cut-out. The 11kW has a 4.3" display
        and the 7kW only an indicator strip. */
     image: "/images/products/7kw-jensonn-shadow.png",
-    heroImage: "/images/products/charger-front1.png",
-    imagePosition: "center",
+    heroImage: "/images/products/jensonn-ac-wall-hero.jpg",
+    /* Charger sits right of centre — keep it in frame on phones. */
+    imagePosition: "70% center",
     available: true,
   },
 
@@ -99,8 +101,10 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     connector: "CCS2",
     price: "Call to enquire",
     image: "/images/products/dc-wallbox-multiline-shadow.png",
-    heroImage: "/images/products/20kw-dc.png",
-    imagePosition: "center",
+    heroImage: "/images/products/dc-wall-hero.jpg",
+    /* Hero for the wall-mounted DC page (first product). Keep the
+       charger in frame on phones. */
+    imagePosition: "60% center",
     available: true,
   },
   {
@@ -130,8 +134,10 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     connector: "CCS2",
     price: "Call to enquire",
     image: "/images/products/dc-charger-multiline-shadow.png",
-    heroImage: "/images/products/60kw-dc.png",
-    imagePosition: "center",
+    heroImage: "/images/products/dc-station-hero-hd.jpg",
+    /* Hero for the DC fast charging page (first product). Charger
+       is on the right — keep it in frame on phones. */
+    imagePosition: "80% center",
     available: true,
   },
   {
